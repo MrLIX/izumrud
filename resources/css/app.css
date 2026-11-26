@@ -1,0 +1,409 @@
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/playfair-display/wght.css';
+@import '@fontsource-variable/playfair-display/wght-italic.css';
+@import 'flatpickr/dist/flatpickr.min.css';
+@import 'tailwindcss';
+
+@source '../views/site/**/*.blade.php';
+@source '../views/layouts/site.blade.php';
+@source '../views/errors/*.blade.php';
+@source '../views/components/**/*.blade.php';
+@source '../js/app.js';
+
+@theme {
+    --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+
+    /* Изумрудная основа бренда + праздничные золото и ягодно-красный */
+    --color-emerald: #0f4a3a;
+    --color-forest: #0b2a22;
+    --color-sage: #4f7d65;
+    --color-cream: #fbf9f4;
+    --color-beige: #efe8da;
+    --color-ice: #eaf2f0;
+    --color-ink: #1d2823;
+    --color-gold: #d4a845;
+    --color-gold-light: #f3dc9a;
+    --color-gold-deep: #8a6418;
+    --color-berry: #a8213a;
+
+    --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-cream text-ink font-sans antialiased;
+        font-feature-settings: 'ss01';
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-sage);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+
+    .on-dark :focus-visible {
+        outline-color: var(--color-beige);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@utility btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[0.95rem] font-semibold transition duration-300 ease-(--ease-soft) select-none;
+}
+
+@layer components {
+    .container-x {
+        @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+    }
+
+    .eyebrow {
+        @apply inline-flex items-center gap-2.5 text-[0.76rem] font-bold uppercase tracking-[0.24em] text-berry;
+    }
+
+    /* Маленькая снежинка вместо черты перед надзаголовком */
+    .eyebrow::before {
+        content: '';
+        @apply block size-3.5 shrink-0 bg-current;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .on-dark .eyebrow {
+        @apply text-gold-light;
+    }
+
+    .h2 {
+        @apply text-[2.2rem] leading-[1.08] sm:text-[2.9rem] lg:text-[3.4rem];
+    }
+
+    .lead {
+        @apply text-[1.02rem] leading-relaxed text-ink/75 sm:text-lg;
+    }
+
+    .btn-primary {
+        @apply btn bg-emerald text-cream hover:bg-forest active:scale-[0.98];
+    }
+
+    .btn-light {
+        @apply btn bg-cream text-emerald hover:bg-white active:scale-[0.98];
+    }
+
+    /* Праздничная кнопка: золото */
+    .btn-gold {
+        @apply btn text-forest shadow-[0_10px_30px_-10px_rgb(212_168_69/0.7)] hover:brightness-105 active:scale-[0.98];
+        background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 55%, #c4912f 100%);
+    }
+
+    .btn-ghost {
+        @apply btn border border-current/30 hover:border-current/70 hover:bg-white/5;
+    }
+
+    .btn[disabled] {
+        @apply cursor-not-allowed opacity-60;
+    }
+
+    .chip {
+        @apply inline-flex min-h-10 items-center rounded-full border border-emerald/15 px-4 text-sm font-medium text-emerald/80 transition hover:border-emerald/40;
+    }
+
+    .chip[aria-pressed='true'] {
+        @apply border-emerald bg-emerald text-cream;
+    }
+
+    .field-label {
+        @apply mb-2 block text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-ink/60;
+    }
+
+    .field {
+        @apply block min-h-13 w-full rounded-2xl border border-emerald/15 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/35 transition focus:border-sage focus:outline-none focus:ring-4 focus:ring-sage/15;
+    }
+
+    .field[aria-invalid='true'] {
+        @apply border-red-700/60 ring-4 ring-red-700/10;
+    }
+
+    .field-error {
+        @apply mt-2 text-sm text-red-800;
+    }
+
+    .check {
+        @apply mt-0.5 size-5 shrink-0 cursor-pointer appearance-none rounded-md border border-emerald/30 bg-white transition checked:border-emerald checked:bg-emerald;
+        background-image: none;
+    }
+
+    .check:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23F5F2E9'%3E%3Cpath d='M8.2 13.6 4.6 10l-1.2 1.2 4.8 4.8L17 7.2 15.8 6z'/%3E%3C/svg%3E");
+        background-size: 100%;
+    }
+
+    .card-soft {
+        @apply rounded-[1.75rem] bg-white/70 ring-1 ring-emerald/8;
+    }
+
+    /* Фото секции или аккуратная заглушка, если владелец ещё не загрузил реальное фото */
+    .media-frame {
+        @apply relative overflow-hidden rounded-[1.75rem] bg-beige;
+    }
+
+    .media-frame img {
+        transition: transform 1.2s var(--ease-soft);
+    }
+
+    .media-frame:hover img {
+        transform: scale(1.03);
+    }
+
+    .media-placeholder {
+        @apply absolute inset-0 flex flex-col items-center justify-center gap-3 text-emerald/45;
+        background:
+            radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.55), transparent 55%),
+            repeating-linear-gradient(135deg, rgb(18 61 50 / 0.035) 0 1px, transparent 1px 14px),
+            var(--color-beige);
+    }
+
+    .media-placeholder span {
+        @apply text-[0.7rem] font-semibold uppercase tracking-[0.24em];
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.9s var(--ease-soft), transform 0.9s var(--ease-soft);
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .no-js .reveal,
+    .reduced-motion .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .scrollbar-none {
+        scrollbar-width: none;
+    }
+
+    .scrollbar-none::-webkit-scrollbar {
+        display: none;
+    }
+
+    .safe-bottom {
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+}
+
+/* ---------------------------------------------------------------- Hero: большое фото дачи */
+.hero {
+    position: relative;
+    display: flex;
+    min-height: max(100svh, 640px);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    animation: hero-zoom 24s var(--ease-soft) both;
+}
+
+@keyframes hero-zoom {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+}
+
+/* Затемнение только там, где текст: сверху под меню и слева-снизу под заголовком. Фото остаётся ярким. */
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(180deg, rgb(6 22 17 / 0.55) 0%, rgb(6 22 17 / 0) 22%),
+        linear-gradient(0deg, rgb(6 22 17 / 0.88) 0%, rgb(6 22 17 / 0.55) 30%, rgb(6 22 17 / 0) 62%),
+        linear-gradient(90deg, rgb(6 22 17 / 0.45) 0%, rgb(6 22 17 / 0) 55%);
+}
+
+.hero-title {
+    text-shadow: 0 2px 30px rgb(0 0 0 / 0.35);
+}
+
+/* Отсчёт до Нового года */
+.countdown-cell {
+    @apply flex min-w-[4.2rem] flex-col items-center rounded-2xl bg-white/10 px-3 py-2.5 ring-1 ring-white/15 backdrop-blur-md;
+}
+
+.countdown-cell b {
+    @apply text-[1.9rem] leading-none font-semibold text-gold-light tabular-nums;
+    font-family: var(--font-serif);
+}
+
+.countdown-cell span {
+    @apply mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/75;
+}
+
+/* Номер этапа экскурсии: крупная золотая цифра + подпись */
+.stage-num {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    font-family: var(--font-serif);
+    font-size: 3.4rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-gold);
+}
+
+.stage-num span {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-berry);
+}
+
+/* Узор-заглушка (карта без координат) */
+.hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-forest);
+    background-image:
+        radial-gradient(ellipse at 75% 30%, rgb(82 123 99 / 0.35), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgb(18 61 50 / 0.9), transparent 60%);
+}
+
+/* ------------------------------------------------------------------ Снег */
+.snow-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Сугроб-переход между тёмной и светлой секцией */
+.snow-drift {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 70px;
+    width: 100%;
+    color: var(--color-cream);
+    pointer-events: none;
+}
+
+/* Тёмная праздничная секция с еле заметными снежинками */
+.festive-bg {
+    background-color: var(--color-forest);
+    background-image:
+        radial-gradient(ellipse 60% 50% at 85% 10%, rgb(212 168 69 / 0.16), transparent 70%),
+        radial-gradient(ellipse 50% 60% at 0% 100%, rgb(15 74 58 / 0.9), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23F3DC9A' stroke-opacity='.09' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M30 18v24M19.6 24l20.8 12M19.6 36l20.8-12'/%3E%3Cpath d='M118 96v18M110.2 100.5l15.6 9M110.2 109.5l15.6-9'/%3E%3C/g%3E%3Cg fill='%23F3DC9A' fill-opacity='.12'%3E%3Ccircle cx='86' cy='40' r='1.6'/%3E%3Ccircle cx='140' cy='22' r='1.2'/%3E%3Ccircle cx='52' cy='126' r='1.4'/%3E%3Ccircle cx='12' cy='84' r='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Карточка-преимущество в новогоднем блоке */
+.festive-card {
+    @apply flex gap-4 rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10 transition duration-500 hover:bg-white/[0.1];
+}
+
+.festive-card-icon {
+    @apply grid size-11 shrink-0 place-items-center rounded-full text-forest;
+    background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+}
+
+/* Золотая рамка у праздничного фото */
+.gold-frame {
+    @apply relative rounded-[2rem] p-1.5;
+    background: linear-gradient(140deg, var(--color-gold-light), var(--color-gold) 40%, #8a6418 70%, var(--color-gold-light));
+}
+
+.reduced-motion .hero-photo {
+    animation: none;
+}
+
+/* Flatpickr — в стиле сайта */
+.flatpickr-calendar {
+    font-family: var(--font-sans);
+    border-radius: 1.25rem;
+    box-shadow: 0 24px 60px -20px rgb(16 39 31 / 0.35);
+    border: 1px solid rgb(18 61 50 / 0.08);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover {
+    background: var(--color-emerald);
+    border-color: var(--color-emerald);
+}
+
+.flatpickr-day.inRange {
+    background: var(--color-beige);
+    border-color: var(--color-beige);
+    box-shadow: -5px 0 0 var(--color-beige), 5px 0 0 var(--color-beige);
+}
+
+.flatpickr-day.today {
+    border-color: var(--color-sage);
+}
+
+/* Дни новогодних каникул в календаре бронирования */
+.flatpickr-day.is-holiday {
+    position: relative;
+}
+
+.flatpickr-day.is-holiday::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--color-berry);
+}
+
+/* Яндекс Карта — приглушенная палитра (атрибуция и обязательные элементы не скрываются) */
+.ymap-muted [class*='ground-pane'] {
+    filter: grayscale(0.55) sepia(0.15) brightness(1.03);
+}

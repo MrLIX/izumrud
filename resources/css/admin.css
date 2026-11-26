@@ -1,0 +1,26 @@
+@import '@fontsource-variable/manrope/wght.css';
+@import 'tailwindcss';
+
+@source '../views/admin/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-emerald: #123d32;
+    --color-forest: #10271f;
+    --color-sage: #527b63;
+    --color-cream: #f5f2e9;
+    --color-beige: #e8e1d3;
+    --color-ink: #202b25;
+}
+
+@layer components {
+    .a-input { @apply block w-full rounded-xl border border-emerald/20 bg-white px-3 py-2.5 text-sm focus:border-sage focus:outline-none focus:ring-4 focus:ring-sage/15; }
+    .a-label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink/60; }
+    .a-btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald px-4 py-2.5 text-sm font-semibold text-cream hover:bg-forest; }
+    .a-btn-light { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-emerald/20 bg-white px-4 py-2.5 text-sm font-semibold text-emerald hover:border-emerald/50; }
+    .a-btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-red-300 bg-white px-4 py-2.5 text-sm font-semibold text-red-800 hover:bg-red-50; }
+    .a-card { @apply rounded-2xl bg-white p-5 ring-1 ring-emerald/10; }
+    .a-badge { @apply inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+    .a-table th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-ink/50; }
+    .a-table td { @apply border-t border-emerald/8 px-4 py-3 align-top text-sm; }
+}
