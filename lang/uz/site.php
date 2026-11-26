@@ -2,19 +2,42 @@
 
 return [
     'meta' => [
-        'title' => 'Oqtoshda oilaviy dacha va basseyn — Izumrud',
-        'description' => 'Oqtoshdagi Izumrud oilaviy dala hovlisi. 10–12 kishilik joy, yozgi va qishki basseyn, sauna, 3 yotoqxona va bolalar maydonchasi. Hoziroq bandlov uchun ariza qoldiring.',
+        'title' => 'Oqtosh dacha — basseynli oilaviy dacha | Izumrud',
+        'description' => 'Oqtoshdagi Izumrud oilaviy dachasi: yozgi va qishki basseyn, sauna, 10–12 mehmonga 3 yotoqxona, bolalar maydonchasi. Oilangiz uchun dachani ijaraga oling — ariza qoldiring.',
         'site_name' => 'Izumrud',
-        'og_alt' => 'Oqtoshdagi Izumrud oilaviy dala hovlisi',
-        'tagline' => 'Oqtoshdagi oilaviy dala hovli',
-        'title_ny' => 'Oqtoshda Yangi yil uchun basseynli dala hovli — Izumrud',
-        'description_ny' => 'Yangi yilni butun oila bilan Oqtoshdagi Izumrud dala hovlisida kutib oling: qishki basseyn, sauna, 10–12 mehmon uchun bayramona zal va Quyoshning toza tog‘ havosi. Yangi yil ta’tili uchun sanalarni band qiling.',
+        'og_alt' => 'Oqtoshdagi Izumrud oilaviy dachasi — fasad va yozgi basseyn',
+        'tagline' => 'Oqtoshdagi oilaviy dacha',
+        'title_ny' => 'Oqtoshda Yangi yilga oilaviy dacha, basseynli — Izumrud',
+        'description_ny' => 'Oqtoshda Yangi yilga oilaviy dacha: qishki basseyn, sauna, 10–12 mehmonga bayramona zal va Quyoshning toza tog‘ havosi. Ta’til sanalarini band qiling.',
+    ],
+
+    'schema' => [
+        'name' => 'Izumrud — Oqtoshdagi oilaviy dacha',
+        'house' => 'Izumrud dachasi',
+        'video' => 'Oqtoshdagi Izumrud oilaviy dachasi bo‘ylab videoekskursiya',
+        'video_desc' => 'Oqtoshdagi Izumrud dachasi: yozgi basseynli hovli, zal, yotoqxonalar, o‘yinxona va qishki basseyn.',
+        'alt_suffix' => 'Oqtoshdagi Izumrud dachasi',
+        'amenities' => [
+            'Yozgi basseyn',
+            'Qishki basseyn',
+            'Sauna',
+            'Wi-Fi',
+            'Konditsioner',
+            'Issiq pol',
+            'Mangal',
+            'Bolalar maydonchasi',
+            'O‘yinxona',
+            'Mini-futbol maydoni',
+            'O‘yin konsoli',
+            'Karaoke',
+            'Jihozlangan oshxona',
+        ],
     ],
 
     'nav' => [
         'new_year' => 'Yangi yil',
-        'about' => 'Dala hovli haqida',
-        'house' => 'Dala hovli',
+        'about' => 'Dacha haqida',
+        'house' => 'Dacha',
         'gallery' => 'Galereya',
         'reviews' => 'Fikrlar',
         'contacts' => 'Aloqa',
@@ -29,7 +52,7 @@ return [
 
     'hero' => [
         'eyebrow' => 'IZUMRUD — OQTOSH',
-        'h1' => 'Oqtoshda basseynli oilaviy dala hovli',
+        'h1' => 'Oqtoshda basseynli oilaviy dacha',
         'slogan' => 'Oila yanada yaqinlashadigan maskan.',
         'description' => 'Oqtosh tabiatida butun oila uchun shinam dam olish. Yozgi va qishki basseynlar, qulay xonalar, bolalar va kattalar uchun ko‘ngilochar mashg‘ulotlar.',
         'cta' => 'Dam olishni band qilish',
@@ -37,8 +60,8 @@ return [
         'badge' => 'Faqat oilaviy dam olish uchun',
         'ny' => [
             'badge' => 'Yangi yil ta’tili :year',
-            'h1' => 'Yangi yilni butun oila bilan Oqtoshda kutib oling',
-            'text' => 'Izumrud dala hovlisi Quyoshning toza tog‘ havosi yonida: qishki basseyn, sauna, 12 mehmonga mo‘ljallangan bayram dasturxoni va shaharda yetishmaydigan sokinlik.',
+            'h1' => 'Oqtoshdagi oilaviy dacha — Yangi yilni birga kutib oling',
+            'text' => 'Izumrud dachasi Quyoshning toza tog‘ havosi yonida: qishki basseyn, sauna, 12 mehmonga mo‘ljallangan bayram dasturxoni va shaharda yetishmaydigan sokinlik.',
             'cta' => 'Yangi yilga band qilish',
             'cta_secondary' => 'Sizni nima kutmoqda',
             'countdown' => 'Yangi yilgacha',
@@ -47,7 +70,7 @@ return [
             'minutes' => 'daq',
             'seconds' => 'son',
         ],
-        'video_label' => 'Izumrud dala hovlisi bo‘ylab videoekskursiya',
+        'video_label' => 'Izumrud dachasi bo‘ylab videoekskursiya',
     ],
 
     'new_year' => [
@@ -75,7 +98,7 @@ return [
         'cta' => 'Ta’til uchun sanalarni tanlash',
         'hurry' => 'Bayram kunlari birinchi band qilinadi — arizani oldindan qoldiring.',
         'dates_label' => 'Yangi yil ta’tili',
-        'photo_alt' => 'Izumrud dala hovlisi zalidagi bayram dasturxoni',
+        'photo_alt' => 'Izumrud dachasi zalidagi bayram dasturxoni',
     ],
     'air' => [
         'eyebrow' => 'Quyoshning toza havosi',
@@ -86,9 +109,9 @@ return [
         'photo_alt' => 'Quyoshli kunda Izumrud hovlisi va basseyni',
     ],
     'about' => [
-        'eyebrow' => 'Dala hovli haqida',
-        'h2' => 'Oqtoshdagi oilaviy dam olish maskaningiz',
-        'text' => 'Izumrud — shahar shovqinidan uzoqlashib, yaqinlaringiz bilan maroqli vaqt o‘tkazish va tabiatdan bahramand bo‘lish uchun yaratilgan Oqtoshdagi shinam oilaviy dala hovli. Bu yerda basseynda cho‘milish, ochiq havoda oilaviy dasturxon atrofida yig‘ilish, bolalar bilan o‘ynash va sevimli stol o‘yinlari bilan unutilmas oqshomlar o‘tkazish mumkin. Izumrudda yilning har qanday faslida qulay dam olish uchun barcha sharoitlar mavjud.',
+        'eyebrow' => 'Dacha haqida',
+        'h2' => 'Oqtoshdagi oilaviy dacha',
+        'text' => 'Izumrud — shahar shovqinidan uzoqlashib, yaqinlaringiz bilan maroqli vaqt o‘tkazish va tabiatdan bahramand bo‘lish uchun yaratilgan Oqtoshdagi shinam oilaviy dacha. Bu yerda basseynda cho‘milish, ochiq havoda oilaviy dasturxon atrofida yig‘ilish, bolalar bilan o‘ynash va sevimli stol o‘yinlari bilan unutilmas oqshomlar o‘tkazish mumkin. Izumrudda yilning har qanday faslida qulay dam olish uchun barcha sharoitlar mavjud.',
         'stats' => [
             ['value' => '10–12', 'label' => 'mehmon'],
             ['value' => '3', 'label' => 'yotoqxona'],
@@ -99,10 +122,10 @@ return [
     ],
 
     'house' => [
-        'eyebrow' => 'Dala hovli bo‘ylab sayohat',
-        'h2' => 'Izumrud bo‘ylab sayr qiling — zonama-zona',
+        'eyebrow' => 'Dacha bo‘ylab sayohat',
+        'h2' => 'Izumrud dachasi ichkaridan va tashqaridan — zonama-zona',
         'text' => 'Yozgi hovlidan qishki basseyngacha: oilaning har bir a’zosi o‘ziga joy topadigan oltita zona.',
-        'nav_label' => 'Dala hovli zonalari',
+        'nav_label' => 'Dacha zonalari',
         'places' => '{1} :count o‘rin|[2,*] :count o‘rin',
         'ensuite' => 'Alohida sanuzel',
         'games_title' => 'Butun oila uchun stol o‘yinlari',
@@ -122,7 +145,7 @@ return [
             'bedrooms' => [
                 'label' => 'Yotoqxonalar',
                 'title' => 'Uchta yotoqxona — 10 ta yotoq o‘rni',
-                'text' => 'Ota-onalar uchun — alohida sanuzelli yotoqxona, bolalar va kattalar uchun — alohida karavotli yorug‘ xonalar. Dala hovli 10–12 mehmonga mo‘ljallangan.',
+                'text' => 'Ota-onalar uchun — alohida sanuzelli yotoqxona, bolalar va kattalar uchun — alohida karavotli yorug‘ xonalar. Dacha 10–12 mehmonga mo‘ljallangan.',
                 'stats' => [
                     [
                         'value' => '3',
@@ -197,7 +220,7 @@ return [
 
     'gallery' => [
         'eyebrow' => 'Galereya',
-        'h2' => 'Izumrud bilan yaqindan tanishing',
+        'h2' => 'Izumrud dachasining foto va videolari',
         'view_all' => 'Barcha suratlarni ko‘rish',
         'show_less' => 'Yig‘ish',
         'categories' => [
@@ -215,7 +238,7 @@ return [
         'video_badge' => 'Video',
         'open_video' => 'Videoni ko‘rish',
         'videos' => [
-            'tour' => 'Dala hovli bo‘ylab videoekskursiya',
+            'tour' => 'Dacha bo‘ylab videoekskursiya',
             'summer-pool' => 'Yozgi basseyn va so‘ri',
             'facade' => 'Fasad va sharsharali basseyn',
             'bedroom-5beds' => 'Besh karavotli xona',
@@ -230,7 +253,7 @@ return [
             'bedroom-1c' => 'Ikki kishilik karavotli yotoqxona',
             'winter-pool-2' => 'Yoritilgan qishki basseyn',
             'fasad' => 'Fasad va yozgi basseyn',
-            'fasad-night' => 'Kechki Izumrud dala hovlisi',
+            'fasad-night' => 'Kechki Izumrud dachasi',
             'hall-dining' => 'Zaldagi ovqatlanish joyi va oshxona',
             'winter-pool' => 'Qishki basseyn',
             'bedroom-1' => 'Ikki kishilik karavotli yotoqxona',
@@ -261,8 +284,8 @@ return [
 
     'family' => [
         'eyebrow' => 'Yashash qoidalari',
-        'h2' => 'Faqat oilaviy dam olish uchun',
-        'text' => 'Izumrud — tinch va qulay oilaviy dam olish maskani. Dala hovlimiz faqat oilalar uchun mo‘ljallangan. Joylashish vaqtida nikoh guvohnomasi taqdim etilishi kerak. Jamoalar va oilaviy bo‘lmagan guruhlar qabul qilinmaydi. Uy ichida chekish taqiqlanadi.',
+        'h2' => 'Dacha faqat oilaviy dam olish uchun',
+        'text' => 'Izumrud — tinch va qulay oilaviy dam olish maskani. Dachamiz faqat oilalar uchun mo‘ljallangan. Joylashish vaqtida nikoh guvohnomasi taqdim etilishi kerak. Jamoalar va oilaviy bo‘lmagan guruhlar qabul qilinmaydi. Uy ichida chekish taqiqlanadi.',
         'points' => [
             'Faqat oilalarni qabul qilamiz',
             'Joylashishda — nikoh guvohnomasi',
@@ -274,7 +297,7 @@ return [
 
     'reviews' => [
         'eyebrow' => 'Fikrlar',
-        'h2' => 'Mehmonlarimizning taassurotlari',
+        'h2' => 'Izumrud dachasi haqida mehmonlar fikri',
         'empty' => 'Bu yerda mehmonlarimizning fikrlari paydo bo‘ladi. Izumrudda dam olganmisiz? Taassurotlaringizni birinchilardan bo‘lib baham ko‘rsangiz, xursand bo‘lamiz.',
         'verified' => 'Tasdiqlangan mehmon',
         'guest' => 'Mehmon',
@@ -303,17 +326,19 @@ return [
 
     'faq' => [
         'eyebrow' => 'Savol va javoblar',
-        'h2' => 'Dam olishdan oldin bilishingiz kerak bo‘lgan ma’lumotlar',
+        'h2' => 'Izumrud dachasi haqida savollar',
         'items' => [
             ['q' => 'Izumrud qayerda joylashgan?', 'a' => 'Toshkent viloyatining Oqtosh hududida. Yo‘nalishni «Bizni qanday topish mumkin» bo‘limidan ko‘ring.'],
+            ['q' => 'Oqtoshda dachani bir kunga ijaraga olsa bo‘ladimi?', 'a' => 'Ha, Izumrud dachasini bir kunga yoki bir necha kunga ijaraga olish mumkin. Bandlov shaklida kelish va ketish sanalarini tanlang — bo‘sh yoki bandligini tasdiqlaymiz.'],
+            ['q' => 'Dacha bolali katta oila uchun mos keladimi?', 'a' => 'Ha. Uyda 10 ta yotoq o‘rni bo‘lgan uchta yotoqxona bor, dacha jami 10–12 mehmonga mo‘ljallangan. Bolalar uchun hovlida maydoncha, o‘yinxona, mini-futbol va stol o‘yinlari bor.'],
             ['q' => 'Izumrudda Yangi yilni kutib olsa bo‘ladimi?', 'a' => 'Ha, Yangi yil ta’tilida oilalarni qabul qilamiz. Bayram kunlari oldindan band qilinadi — ariza qoldiring, bo‘sh kunlarni tasdiqlaymiz.'],
-            ['q' => 'Necha kishi joylashishi mumkin?', 'a' => 'Dala hovli 10–12 kishiga mo‘ljallangan.'],
+            ['q' => 'Necha kishi joylashishi mumkin?', 'a' => 'Dacha 10–12 kishiga mo‘ljallangan.'],
             ['q' => 'Qishda ham dam olish mumkinmi?', 'a' => 'Ha, qishki basseyn, sauna, issiq pol va isitish tizimi mavjud.'],
             ['q' => 'Bolalar uchun o‘yinlar bormi?', 'a' => 'Ha, bolalar maydonchasi, o‘yin konsoli, stol o‘yinlari va boshqa mashg‘ulotlar mavjud.'],
             ['q' => 'Do‘stlar yoki jamoa bilan kelish mumkinmi?', 'a' => 'Izumrud faqat oilalar uchun. Oilaviy bo‘lmagan guruhlar va jamoalar qabul qilinmaydi.'],
             ['q' => 'Ijara narxi qancha?', 'a' => 'Tanlangan sanalar uchun narxni bilish maqsadida ariza qoldiring yoki biz bilan bog‘laning.'],
             ['q' => 'Uy ichida chekish mumkinmi?', 'a' => 'Yo‘q, uy ichida chekish taqiqlanadi.'],
-            ['q' => 'Dala hovlini qanday band qilish mumkin?', 'a' => 'Sanalarni tanlang, ism va telefon raqamingizni qoldiring. Bandlovni tasdiqlash uchun siz bilan bog‘lanamiz.'],
+            ['q' => 'Dachani qanday band qilish mumkin?', 'a' => 'Sanalarni tanlang, ism va telefon raqamingizni qoldiring. Bandlovni tasdiqlash uchun siz bilan bog‘lanamiz.'],
         ],
     ],
 
@@ -338,7 +363,7 @@ return [
 
     'location' => [
         'eyebrow' => 'Bizni qanday topish mumkin',
-        'h2' => 'Dam olish maskaningiz siz o‘ylagandan ham yaqin',
+        'h2' => 'Oqtoshdagi dachaga qanday borish mumkin',
         'region' => 'Oqtosh, Toshkent viloyati',
         'address_pending' => 'Aniq manzil va yo‘nalishni bandlov tasdiqlanganda yuboramiz.',
         'route' => 'Yo‘nalishni tuzish',
@@ -351,7 +376,7 @@ return [
 
     'booking' => [
         'eyebrow' => 'Bandlov',
-        'h2' => 'Navbatdagi oilaviy dam olishingiz shu yerdan boshlanadi',
+        'h2' => 'Oilaviy dam olish uchun dachani band qiling',
         'text' => 'O‘zingizga qulay sanalarni tanlang va aloqa ma’lumotlaringizni qoldiring. Tez orada siz bilan bog‘lanib, tafsilotlarni aniqlashtiramiz va bandlovingizni tasdiqlaymiz.',
         'fields' => [
             'name' => 'Ismingiz',
@@ -399,7 +424,7 @@ return [
     ],
 
     'footer' => [
-        'description' => 'Oqtoshdagi oilaviy dala hovli',
+        'description' => 'Oqtoshdagi oilaviy dacha',
         'greeting' => 'Kirib kelayotgan Yangi yil bilan!',
         'privacy' => 'Maxfiylik siyosati',
         'rules' => 'Yashash qoidalari',
@@ -430,14 +455,14 @@ return [
         ],
         'rules' => [
             'title' => 'Yashash qoidalari',
-            'description' => 'Oqtoshdagi Izumrud dala hovlisida oilaviy dam olish shartlari.',
+            'description' => 'Oqtoshdagi Izumrud dachasida oilaviy dam olish shartlari.',
             'intro' => 'Izumrud — tinch va qulay oilaviy dam olish maskani.',
             'items' => [
                 'Faqat oilalarni qabul qilamiz.',
                 'Joylashish vaqtida nikoh guvohnomasi taqdim etilishi kerak. Saytda hujjat suratlarini so‘ramaymiz.',
                 'Jamoalar va oilaviy bo‘lmagan guruhlar qabul qilinmaydi.',
                 'Uy ichida chekish taqiqlanadi.',
-                'Dala hovli 10–12 kishiga mo‘ljallangan.',
+                'Dacha 10–12 kishiga mo‘ljallangan.',
                 'Bandlov Izumrud ma’muriyati bilan kelishilganidan so‘ng tasdiqlanadi.',
             ],
             'pending' => 'Kelish va ketish vaqti, oldindan to‘lov va bekor qilish shartlarini bandlov paytida ma’muriyatdan aniqlang.',

@@ -2,13 +2,36 @@
 
 return [
     'meta' => [
-        'title' => 'Family Country House with Pools in Oqtosh — Izumrud',
-        'description' => 'Izumrud is a family country house in Oqtosh, Tashkent region, for 10–12 guests. Summer and winter pools, sauna, 3 bedrooms, kids’ playground and games. Send a booking request.',
+        'title' => 'Family dacha in Oqtosh (Aktash) with pools — Izumrud',
+        'description' => 'Izumrud is a family dacha (country house) in Oqtosh (Aktash), Tashkent region: summer and winter pools, sauna, 3 bedrooms for 10–12 guests, playground. Send a booking request.',
         'site_name' => 'Izumrud',
-        'og_alt' => 'Izumrud family country house in Oqtosh',
-        'tagline' => 'Family country house in Oqtosh',
-        'title_ny' => 'New Year country house with pools in Oqtosh — Izumrud',
-        'description_ny' => 'Celebrate New Year with your family at Izumrud in Oqtosh: an indoor winter pool, a sauna, a festive hall for 10–12 guests and the clean mountain air of Quyosh. Book your New Year holiday dates.',
+        'og_alt' => 'Izumrud family dacha in Oqtosh (Aktash) — façade and summer pool',
+        'tagline' => 'Family dacha in Oqtosh (Aktash)',
+        'title_ny' => 'New Year family dacha in Oqtosh (Aktash) with pools — Izumrud',
+        'description_ny' => 'A family dacha for New Year in Oqtosh (Aktash): indoor winter pool, sauna, a festive hall for 10–12 guests and the clean mountain air of Quyosh. Book your holiday dates.',
+    ],
+
+    'schema' => [
+        'name' => 'Izumrud — family dacha in Oqtosh',
+        'house' => 'Izumrud dacha',
+        'video' => 'Video tour of the Izumrud family dacha in Oqtosh',
+        'video_desc' => 'The courtyard with a summer pool, hall, bedrooms, game room and winter pool of the Izumrud dacha in Oqtosh (Aktash).',
+        'alt_suffix' => 'Izumrud dacha in Oqtosh',
+        'amenities' => [
+            'Outdoor summer pool',
+            'Indoor winter pool',
+            'Sauna',
+            'Wi-Fi',
+            'Air conditioning',
+            'Underfloor heating',
+            'Barbecue',
+            'Children’s playground',
+            'Game room',
+            'Mini football pitch',
+            'Game console',
+            'Karaoke',
+            'Equipped kitchen',
+        ],
     ],
 
     'nav' => [
@@ -37,7 +60,7 @@ return [
         'badge' => 'Families only',
         'ny' => [
             'badge' => 'New Year holidays :year',
-            'h1' => 'Celebrate New Year with your whole family in Oqtosh',
+            'h1' => 'A family dacha in Oqtosh for New Year',
             'text' => 'Izumrud sits near Quyosh and its clean mountain air: an indoor winter pool, a sauna, a festive table for 12 guests and the quiet you miss in the city.',
             'cta' => 'Book for New Year',
             'cta_secondary' => 'What awaits you',
@@ -87,7 +110,7 @@ return [
     ],
     'about' => [
         'eyebrow' => 'About',
-        'h2' => 'Your family place in Oqtosh',
+        'h2' => 'A family dacha in Oqtosh (Aktash)',
         'text' => 'Izumrud is a cosy family country house in Oqtosh, made for those who want a break from the city bustle, time with their loved ones and a taste of nature. Swim in the pool, enjoy family meals in the fresh air, play with the kids and spend warm evenings over your favourite board games. Izumrud is comfortable in every season of the year.',
         'stats' => [
             ['value' => '10–12', 'label' => 'guests'],
@@ -100,7 +123,7 @@ return [
 
     'house' => [
         'eyebrow' => 'House tour',
-        'h2' => 'Walk through Izumrud, zone by zone',
+        'h2' => 'The Izumrud dacha inside and out, zone by zone',
         'text' => 'From the summer courtyard to the winter pool: six zones with a place for everyone in the family.',
         'nav_label' => 'House zones',
         'places' => '{1} sleeps :count|[2,*] sleeps :count',
@@ -197,7 +220,7 @@ return [
 
     'gallery' => [
         'eyebrow' => 'Gallery',
-        'h2' => 'Get to know Izumrud better',
+        'h2' => 'Photos and videos of the Izumrud dacha',
         'view_all' => 'View all photos',
         'show_less' => 'Show less',
         'categories' => [
@@ -261,7 +284,7 @@ return [
 
     'family' => [
         'eyebrow' => 'House rules',
-        'h2' => 'Created especially for families',
+        'h2' => 'A dacha for family stays only',
         'text' => 'Izumrud is a place for calm and comfortable family holidays. We welcome families only. A marriage certificate must be presented at check-in. Groups and non-family companies are not accepted. Smoking inside the house is not allowed.',
         'points' => [
             'Families only',
@@ -274,7 +297,7 @@ return [
 
     'reviews' => [
         'eyebrow' => 'Reviews',
-        'h2' => 'Memories of our guests',
+        'h2' => 'Guest reviews of the Izumrud dacha',
         'empty' => 'Our guests’ reviews will appear here. Have you stayed at Izumrud? We’d love you to be the first to share your impressions.',
         'verified' => 'Verified guest',
         'guest' => 'Guest',
@@ -303,9 +326,11 @@ return [
 
     'faq' => [
         'eyebrow' => 'FAQ',
-        'h2' => 'Everything you need to know before your stay',
+        'h2' => 'Questions about the Izumrud dacha',
         'items' => [
             ['q' => 'Where is Izumrud located?', 'a' => 'In Oqtosh, Tashkent region. See directions in the “How to find us” section.'],
+            ['q' => 'Can we rent the dacha in Oqtosh for one night?', 'a' => 'Yes, Izumrud can be rented for one night or several days. Choose your check-in and check-out dates in the booking form and we’ll confirm availability.'],
+            ['q' => 'Is the dacha suitable for a big family with kids?', 'a' => 'Yes. The house has three bedrooms with 10 sleeping places and fits 10–12 guests in total. For kids there is a playground in the courtyard, a game room, mini football and board games.'],
             ['q' => 'Can we celebrate New Year at Izumrud?', 'a' => 'Yes, we welcome families for the New Year holidays. Holiday dates are booked early — send a request and we’ll confirm available days.'],
             ['q' => 'How many guests can stay?', 'a' => 'The house accommodates 10–12 guests.'],
             ['q' => 'Can we stay in winter?', 'a' => 'Yes, there is a winter pool, sauna, underfloor heating and central heating.'],
@@ -338,7 +363,7 @@ return [
 
     'location' => [
         'eyebrow' => 'How to find us',
-        'h2' => 'Your getaway is closer than you think',
+        'h2' => 'How to get to the dacha in Oqtosh',
         'region' => 'Oqtosh, Tashkent region, Uzbekistan',
         'address_pending' => 'We’ll share the exact address and directions when your booking is confirmed.',
         'route' => 'Get directions',
@@ -351,7 +376,7 @@ return [
 
     'booking' => [
         'eyebrow' => 'Booking',
-        'h2' => 'Your next family getaway starts here',
+        'h2' => 'Book the dacha for your family stay',
         'text' => 'Choose your dates and leave your contact details. We’ll get in touch shortly to clarify the details and confirm your booking.',
         'fields' => [
             'name' => 'Your name',

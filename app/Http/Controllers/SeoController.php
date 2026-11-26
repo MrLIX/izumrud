@@ -10,7 +10,26 @@ class SeoController extends Controller
     public function sitemap(): Response
     {
         $pages = ['site.home' => '1.0', 'site.rules' => '0.4', 'site.privacy' => '0.2'];
-        $xml = view('seo.sitemap', ['pages' => $pages, 'locales' => Site::locales()])->render();
+
+        // Фото и видео главной страницы — для поиска по картинкам и видео.
+        $images = collect(config('izumrud.gallery.fallback'))
+            ->pluck('slug')
+            ->filter(fn ($slug) => is_file(public_path("media/photos/{$slug}-1600.webp")))
+            ->values();
+        $videos = collect(config('izumrud.gallery.videos'))
+            ->map(fn ($v) => [
+                'slug' => $v['slug'],
+                'src' => $v['src'] ?? "media/videos/{$v['slug']}.mp4",
+                'poster' => $v['poster'] ?? "media/videos/{$v['slug']}-poster.webp",
+            ])
+            ->filter(fn ($v) => is_file(public_path($v['src'])))
+            ->values();
+
+        // Дата обновления — по последней сборке сайта.
+        $manifest = public_path('build/manifest.json');
+        $lastmod = date('Y-m-d', is_file($manifest) ? filemtime($manifest) : time());
+
+        $xml = view('seo.sitemap', ['pages' => $pages, 'locales' => Site::locales(), 'images' => $images, 'videos' => $videos, 'lastmod' => $lastmod])->render();
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }

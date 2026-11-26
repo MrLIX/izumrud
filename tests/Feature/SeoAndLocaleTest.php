@@ -13,9 +13,9 @@ class SeoAndLocaleTest extends TestCase
     {
         config(['izumrud.season.new_year' => false]);
         $titles = [
-            'uz' => 'Oqtoshda oilaviy dacha va basseyn — Izumrud',
-            'ru' => 'Дача в Акташе с бассейном — Izumrud | Семейный отдых',
-            'en' => 'Family Country House with Pools in Oqtosh — Izumrud',
+            'uz' => 'Oqtosh dacha — basseynli oilaviy dacha | Izumrud',
+            'ru' => 'Дача в Акташе (Октош) для семьи с бассейном — Izumrud',
+            'en' => 'Family dacha in Oqtosh (Aktash) with pools — Izumrud',
         ];
         foreach ($titles as $locale => $title) {
             $html = $this->get("/$locale")->assertOk()->getContent();
@@ -41,7 +41,7 @@ class SeoAndLocaleTest extends TestCase
             ->assertSee('Мы принимаем только семьи.', false)
             ->assertSee('tel:+998901434774', false)
             ->assertSee('https://t.me/izumrud_oqtosh', false);
-        $this->get('/en')->assertSee('Family country house with pools in Oqtosh')->assertSee('Walk through Izumrud, zone by zone');
+        $this->get('/en')->assertSee('Family country house with pools in Oqtosh')->assertSee('The Izumrud dacha inside and out, zone by zone');
     }
 
     public function test_new_year_theme_shows_festive_content(): void
@@ -49,9 +49,9 @@ class SeoAndLocaleTest extends TestCase
         config(['izumrud.season.new_year' => true]);
 
         $html = $this->get('/ru')->assertOk()->getContent();
-        $this->assertStringContainsString('<title>'.e('Дача на Новый год в Акташе с бассейном — Izumrud').'</title>', $html);
+        $this->assertStringContainsString('<title>'.e('Дача в Акташе (Октош) на Новый год для семьи — Izumrud').'</title>', $html);
         $this->assertSame(1, substr_count($html, '<h1'));
-        $this->assertStringContainsString('Встречайте Новый год всей семьёй в Акташе', $html);
+        $this->assertStringContainsString('Семейная дача в Акташе на Новый год', $html);
         $this->assertStringContainsString('id="new-year"', $html);
         $this->assertStringContainsString('Чистый воздух Куёш', $html);
         $this->assertStringContainsString('"holidays":["', $html);
@@ -61,6 +61,39 @@ class SeoAndLocaleTest extends TestCase
 
         config(['izumrud.season.new_year' => false]);
         $this->get('/ru')->assertOk()->assertDontSee('id="new-year"', false)->assertSee('Чистый воздух Куёш');
+    }
+
+    public function test_structured_data_describes_the_dacha(): void
+    {
+        foreach (['ru', 'uz', 'en'] as $locale) {
+            $html = $this->get("/$locale")->assertOk()->getContent();
+            $this->assertSame(1, preg_match('#<script type="application/ld\+json">(.+?)</script>#s', $html, $m));
+            $data = json_decode($m[1], true, 512, JSON_THROW_ON_ERROR);
+            $byType = collect($data['@graph'])->keyBy('@type');
+
+            $lodging = $byType['LodgingBusiness'];
+            $this->assertSame(41.609184, $lodging['geo']['latitude']);
+            $this->assertSame('UZ', $lodging['address']['addressCountry']);
+            $this->assertSame(3, $lodging['containsPlace']['numberOfBedrooms']);
+            $this->assertSame(12, $lodging['containsPlace']['occupancy']['maxValue']);
+            $this->assertNotEmpty($lodging['image']);
+            $this->assertContains('https://t.me/izumrud_oqtosh_dacha', $lodging['sameAs']);
+            // Оценок от гостей нет — рейтинг в разметку не попадает.
+            $this->assertArrayNotHasKey('aggregateRating', $lodging);
+
+            // Вопросы в разметке совпадают с видимыми на странице.
+            $faq = $byType['FAQPage']['mainEntity'];
+            $this->assertCount(count(__('site.faq.items', [], $locale)), $faq);
+            $this->assertStringContainsString(e($faq[0]['name']), $html);
+
+            $this->assertSame('PT12S', $byType['VideoObject']['duration']);
+            $this->assertArrayHasKey('WebPage', $byType);
+        }
+
+        // Ключевые слова, по которым ищут дачу.
+        $this->get('/ru')->assertSee('Октош')->assertSee('Дача для семьи в Акташе (Октош)')->assertSee('geo.position', false);
+        $this->get('/uz')->assertSee('Oqtoshdagi oilaviy dacha')->assertDontSee('dala hovli');
+        $this->get('/ru/rules')->assertOk()->assertSee('BreadcrumbList', false);
     }
 
     public function test_root_redirects_by_country(): void
@@ -84,6 +117,10 @@ class SeoAndLocaleTest extends TestCase
     public function test_sitemap_robots_and_404(): void
     {
         $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')->getContent();
+        $this->assertNotFalse(simplexml_load_string($xml));
+        $this->assertStringContainsString('<image:loc>'.asset('media/photos/fasad-1600.webp').'</image:loc>', $xml);
+        $this->assertStringContainsString('<video:content_loc>'.asset('media/videos/tour-1920.mp4').'</video:content_loc>', $xml);
+        $this->assertStringContainsString('<lastmod>', $xml);
         foreach (['/uz', '/ru', '/en', '/ru/rules', '/en/privacy'] as $path) {
             $this->assertStringContainsString('<loc>'.url($path).'</loc>', $xml);
         }

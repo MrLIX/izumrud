@@ -1,4 +1,4 @@
-@extends('layouts.site', ['isHome' => true, 'preload' => $heroPreload ?? null])
+@extends('layouts.site', ['isHome' => true])
 
 @section('content')
     @include('site.sections.hero')

@@ -19,7 +19,7 @@
             </div>
 
             <div>
-                <h2 class="text-xs font-semibold uppercase tracking-[0.22em] text-cream/50" style="font-family: var(--font-sans)">{{ __('site.footer.navigation') }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-cream/50">{{ __('site.footer.navigation') }}</p>
                 <ul class="mt-5 space-y-3 text-cream/80">
                     @foreach (['about' => 'about', 'house' => 'house', 'gallery' => 'gallery', 'reviews' => 'reviews'] as $k => $a)
                         <li><a href="{{ $home }}#{{ $a }}" class="hover:text-cream">{{ __("site.nav.$k") }}</a></li>
@@ -28,7 +28,7 @@
             </div>
 
             <div>
-                <h2 class="text-xs font-semibold uppercase tracking-[0.22em] text-cream/50" style="font-family: var(--font-sans)">{{ __('site.footer.contacts') }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-cream/50">{{ __('site.footer.contacts') }}</p>
                 <ul class="mt-5 space-y-3 text-cream/80">
                     <li><a href="tel:{{ Site::phone() }}" data-track="phone_click" class="hover:text-cream">{{ Site::phoneDisplay() }}</a></li>
                     <li><a href="{{ Site::telegramUrl() }}" target="_blank" rel="noopener" data-track="telegram_click" class="hover:text-cream">Telegram {{ Site::telegramHandle() }}</a></li>
@@ -40,7 +40,7 @@
             </div>
 
             <div>
-                <h2 class="text-xs font-semibold uppercase tracking-[0.22em] text-cream/50" style="font-family: var(--font-sans)">{{ __('site.footer.info') }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-cream/50">{{ __('site.footer.info') }}</p>
                 <ul class="mt-5 space-y-3 text-cream/80">
                     <li><a href="{{ route('site.rules') }}" class="hover:text-cream">{{ __('site.footer.rules') }}</a></li>
                     <li><a href="{{ route('site.privacy') }}" class="hover:text-cream">{{ __('site.footer.privacy') }}</a></li>

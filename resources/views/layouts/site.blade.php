@@ -8,6 +8,11 @@
     $canonical = $canonical ?? url()->current();
     $ogImage = Site::media(config('izumrud.media.og_image')) ?? Site::media(config('izumrud.media.hero.photo'));
     $isHome = $isHome ?? false;
+    $ogPath = $ogImage ? public_path(ltrim((string) parse_url($ogImage, PHP_URL_PATH), '/')) : null;
+    $ogSize = $ogPath && is_file($ogPath) ? @getimagesize($ogPath) : null;
+    $geo = Site::coordinates();
+    $heroPhoto = $isHome ? Site::media(config('izumrud.media.hero.photo')) : null;
+    $heroPhotoMobile = $isHome ? (Site::media(config('izumrud.media.hero.photo_mobile')) ?? $heroPhoto) : null;
     $analytics = config('izumrud.analytics');
     $maxNights = (int) config('izumrud.booking.max_nights');
     $jsConfig = [
@@ -55,10 +60,26 @@
     @endforeach
     @if ($ogImage)
         <meta property="og:image" content="{{ $ogImage }}">
+        @if ($ogSize)
+            <meta property="og:image:width" content="{{ $ogSize[0] }}">
+            <meta property="og:image:height" content="{{ $ogSize[1] }}">
+        @endif
         <meta property="og:image:alt" content="{{ __('site.meta.og_alt') }}">
         <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image" content="{{ $ogImage }}">
     @else
         <meta name="twitter:card" content="summary">
+    @endif
+
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+
+    {{-- Гео-метки: помогают Яндексу и картам привязать сайт к Акташу --}}
+    <meta name="geo.region" content="UZ-TO">
+    <meta name="geo.placename" content="Oqtosh">
+    @if ($geo)
+        <meta name="geo.position" content="{{ $geo['lat'] }};{{ $geo['lon'] }}">
+        <meta name="ICBM" content="{{ $geo['lat'] }}, {{ $geo['lon'] }}">
     @endif
 
     @if ($analytics['google_site_verification'])<meta name="google-site-verification" content="{{ $analytics['google_site_verification'] }}">@endif
@@ -69,7 +90,15 @@
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <meta name="theme-color" content="#0B2A22">
 
-    @isset($preload){!! $preload !!}@endisset
+    @if ($heroPhoto)
+        {{-- Главное фото первого экрана грузим сразу: это самый крупный элемент страницы (LCP) --}}
+        @if ($heroPhotoMobile !== $heroPhoto)
+            <link rel="preload" as="image" href="{{ $heroPhotoMobile }}" media="(max-width: 767px)" fetchpriority="high">
+            <link rel="preload" as="image" href="{{ $heroPhoto }}" media="(min-width: 768px)" fetchpriority="high">
+        @else
+            <link rel="preload" as="image" href="{{ $heroPhoto }}" fetchpriority="high">
+        @endif
+    @endif
 
     <script>document.documentElement.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced-motion');window.IZ={!! json_encode($jsConfig, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!};</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
