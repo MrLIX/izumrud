@@ -86,7 +86,9 @@ class SeoAndLocaleTest extends TestCase
             $this->assertCount(count(__('site.faq.items', [], $locale)), $faq);
             $this->assertStringContainsString(e($faq[0]['name']), $html);
 
-            $this->assertSame('PT12S', $byType['VideoObject']['duration']);
+            // На праздники главное видео — новогоднее.
+            $this->assertSame('PT18S', $byType['VideoObject']['duration']);
+            $this->assertStringEndsWith('media/videos/new-year.mp4', $byType['VideoObject']['contentUrl']);
             $this->assertArrayHasKey('WebPage', $byType);
         }
 
@@ -118,13 +120,24 @@ class SeoAndLocaleTest extends TestCase
     {
         $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')->getContent();
         $this->assertNotFalse(simplexml_load_string($xml));
-        $this->assertStringContainsString('<image:loc>'.asset('media/photos/fasad-1600.webp').'</image:loc>', $xml);
-        $this->assertStringContainsString('<video:content_loc>'.asset('media/videos/tour-1920.mp4').'</video:content_loc>', $xml);
+        $this->assertStringContainsString('<image:loc>'.asset('media/photos/summer-pool-1600.webp').'</image:loc>', $xml);
+        $this->assertStringContainsString('<image:loc>'.asset('media/photos/ny-yelka-1600.webp').'</image:loc>', $xml);
+        // На праздники вместо видеоэкскурсии — новогоднее видео.
+        $this->assertStringContainsString('<video:content_loc>'.asset('media/videos/new-year.mp4').'</video:content_loc>', $xml);
+        $this->assertStringNotContainsString('tour-1920.mp4', $xml);
         $this->assertStringContainsString('<lastmod>', $xml);
         foreach (['/uz', '/ru', '/en', '/ru/rules', '/en/privacy'] as $path) {
             $this->assertStringContainsString('<loc>'.url($path).'</loc>', $xml);
         }
         $this->assertStringNotContainsString('/admin', $xml);
+
+        // После праздников новогодние фото и видео пропадают из карты сайта.
+        config(['izumrud.season.new_year' => false]);
+        $xml = $this->get('/sitemap.xml')->assertOk()->getContent();
+        $this->assertStringNotContainsString('ny-yelka', $xml);
+        $this->assertStringNotContainsString('new-year.mp4', $xml);
+        $this->assertStringContainsString('summer-pool-1600.webp', $xml);
+        $this->assertStringContainsString('tour-1920.mp4', $xml);
 
         $this->get('/robots.txt')->assertOk();
         $this->get('/de')->assertNotFound();

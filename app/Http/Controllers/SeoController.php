@@ -12,11 +12,16 @@ class SeoController extends Controller
         $pages = ['site.home' => '1.0', 'site.rules' => '0.4', 'site.privacy' => '0.2'];
 
         // Фото и видео главной страницы — для поиска по картинкам и видео.
+        $inSeason = fn ($p) => config('izumrud.season.new_year')
+            ? ! ($p['hide_on_new_year'] ?? false)
+            : $p['category'] !== 'new_year';
         $images = collect(config('izumrud.gallery.fallback'))
+            ->filter($inSeason)
             ->pluck('slug')
             ->filter(fn ($slug) => is_file(public_path("media/photos/{$slug}-1600.webp")))
             ->values();
         $videos = collect(config('izumrud.gallery.videos'))
+            ->filter($inSeason)
             ->map(fn ($v) => [
                 'slug' => $v['slug'],
                 'src' => $v['src'] ?? "media/videos/{$v['slug']}.mp4",

@@ -68,15 +68,17 @@ return [
     */
     'media' => [
         // Первый экран — большое фото дачи. Новогоднее фото можно подставить через .env без правки кода.
+        // Сейчас стоят новогодние версии (fasad-ny, kachelya-ny). После праздников верните fasad / kachelya
+        // здесь, в house.territory и в gallery.fallback — старые файлы лежат в public/media/photos.
         'hero' => [
-            'photo' => env('HERO_PHOTO') ?: 'media/photos/fasad-hero.webp',
-            'photo_mobile' => env('HERO_PHOTO_MOBILE') ?: 'media/photos/fasad-800.webp',
+            'photo' => env('HERO_PHOTO') ?: 'media/photos/fasad-ny-hero.webp',
+            'photo_mobile' => env('HERO_PHOTO_MOBILE') ?: 'media/photos/fasad-ny-800.webp',
         ],
-        'og_image' => env('OG_IMAGE') ?: 'media/photos/og-fasad.jpg',
+        'og_image' => env('OG_IMAGE') ?: 'media/photos/og-fasad-ny.jpg',
         // Фотографии секций: ключ => путь/URL. См. README, раздел «Фотографии секций».
         'sections' => [
             'about' => 'media/photos/fasad-night-1600.webp',
-            'new_year' => 'media/photos/hall-dining-1600.webp',
+            'new_year' => 'media/photos/ny-yelka-2-1600.webp',
             'air' => 'media/photos/dvor-1600.webp',
             'family' => 'media/photos/tapchan-1600.webp',
             'board_games' => null,
@@ -89,8 +91,8 @@ return [
     | <slug>.mp4 и <slug>-poster.webp). Тексты зон — в lang/{uz,ru,en}/site.php, ключ house.stages.
     */
     'house' => [
-        'territory' => ['icon' => 'leaf', 'photos' => ['fasad', 'dvor', 'tapchan', 'playground', 'summer-kitchen', 'swing'], 'videos' => ['summer-pool', 'facade']],
-        'hall' => ['icon' => 'sofa', 'photos' => ['hall-dining', 'hall', 'board-games'], 'videos' => []],
+        'territory' => ['icon' => 'leaf', 'photos' => ['fasad-ny', 'dvor', 'tapchan', 'playground-2', 'summer-kitchen', 'kachelya-ny'], 'videos' => ['summer-pool', 'facade']],
+        'hall' => ['icon' => 'sofa', 'photos' => ['hall-dining', 'hall', 'ny-stol', 'board-games'], 'videos' => []],
         // Комнаты: число мест, фото и (по желанию) видеоклип вместо фото.
         'bedrooms' => ['icon' => 'bed', 'rooms' => [
             ['places' => 2, 'photo' => 'bedroom-1c', 'video' => null, 'ensuite' => true],
@@ -110,17 +112,22 @@ return [
         'new_year' => (bool) env('NEW_YEAR_THEME', true),
         // Даты каникул для подсказки в блоке и календаре (Y-m-d).
         'holidays_from' => env('NEW_YEAR_HOLIDAYS_FROM', '2026-12-28'),
-        'holidays_to' => env('NEW_YEAR_HOLIDAYS_TO', '2027-01-08'),
+        'holidays_to' => env('NEW_YEAR_HOLIDAYS_TO', '2027-01-20'),
     ],
 
     'gallery' => [
-        'categories' => ['territory', 'pools', 'interior', 'bedrooms', 'entertainment', 'board_games'],
+        'categories' => ['new_year', 'territory', 'pools', 'interior', 'bedrooms', 'entertainment', 'board_games'],
         'home_limit' => 12,
         // Пока в админке нет ни одного фото, галерея показывает эти снимки (public/media/photos).
+        // Фото категории new_year показываются, только пока включена новогодняя тема (season.new_year),
+        // а с пометкой hide_on_new_year — наоборот, только вне праздников.
         'fallback' => [
-            ['slug' => 'fasad', 'category' => 'territory'],
+            ['slug' => 'fasad-ny', 'category' => 'territory'],
+            ['slug' => 'ny-yelka-2', 'category' => 'new_year'],
             ['slug' => 'summer-pool', 'category' => 'pools'],
+            ['slug' => 'ny-ded-moroz', 'category' => 'new_year'],
             ['slug' => 'hall-dining', 'category' => 'interior'],
+            ['slug' => 'ny-olen', 'category' => 'new_year'],
             ['slug' => 'winter-pool-2', 'category' => 'pools'],
             ['slug' => 'bedroom-1c', 'category' => 'bedrooms'],
             ['slug' => 'fasad-night', 'category' => 'territory'],
@@ -136,20 +143,25 @@ return [
             ['slug' => 'game-room', 'category' => 'entertainment'],
             ['slug' => 'tapchan', 'category' => 'territory'],
             ['slug' => 'bedroom-1', 'category' => 'bedrooms'],
-            ['slug' => 'playground', 'category' => 'entertainment'],
+            ['slug' => 'playground-2', 'category' => 'entertainment'],
             ['slug' => 'summer-kitchen', 'category' => 'territory'],
-            ['slug' => 'kachelya', 'category' => 'territory'],
+            ['slug' => 'kachelya-ny', 'category' => 'territory'],
             ['slug' => 'mini-football', 'category' => 'entertainment'],
             ['slug' => 'bedroom-3', 'category' => 'bedrooms'],
             ['slug' => 'bedroom-1b', 'category' => 'bedrooms'],
             ['slug' => 'bathroom-1', 'category' => 'interior'],
             ['slug' => 'bathroom-2', 'category' => 'interior'],
             ['slug' => 'bathroom-3', 'category' => 'interior'],
+            ['slug' => 'ny-yelka', 'category' => 'new_year'],
+            ['slug' => 'ny-domovoy', 'category' => 'new_year'],
+            ['slug' => 'ny-stol', 'category' => 'new_year'],
         ],
         // Видео в галерее показываются всегда (и вместе с фото из админки). Клипы играют сами без звука,
         // видеоэкскурсия — по клику. Размеры нужны, чтобы плитка не прыгала при загрузке.
         'videos' => [
-            ['slug' => 'tour', 'src' => 'media/videos/tour-1920.mp4', 'src_mobile' => 'media/videos/tour-720.mp4', 'poster' => 'media/videos/tour-poster.webp', 'category' => 'territory', 'autoplay' => false, 'width' => 1920, 'height' => 1088],
+            // На праздники первой в галерее вместо видеоэкскурсии идёт новогоднее видео (со звуком, по клику).
+            ['slug' => 'new-year', 'category' => 'new_year', 'autoplay' => false, 'duration' => 'PT18S', 'width' => 720, 'height' => 1290],
+            ['slug' => 'tour', 'src' => 'media/videos/tour-1920.mp4', 'src_mobile' => 'media/videos/tour-720.mp4', 'poster' => 'media/videos/tour-poster.webp', 'category' => 'territory', 'autoplay' => false, 'hide_on_new_year' => true, 'width' => 1920, 'height' => 1088],
             ['slug' => 'summer-pool', 'category' => 'pools', 'width' => 714, 'height' => 1280],
             ['slug' => 'facade', 'category' => 'territory', 'width' => 1280, 'height' => 714],
             ['slug' => 'bedroom-5beds', 'category' => 'bedrooms', 'width' => 1280, 'height' => 714],

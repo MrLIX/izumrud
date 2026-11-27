@@ -87,7 +87,8 @@
                 @else
                     @php
                         // Мозаика: первое фото крупно, затем клипы и остальные фото.
-                        $photos = $stage['photos'];
+                        // Новогодние фото (ny-*) — только пока включена новогодняя тема.
+                        $photos = array_values(array_filter($stage['photos'], fn ($p) => config('izumrud.season.new_year') || ! str_starts_with($p, 'ny-')));
                         $items = collect([['type' => 'photo', 'slug' => array_shift($photos)]])
                             ->concat(collect($stage['videos'] ?? [])->map(fn ($v) => ['type' => 'video', 'slug' => $v]))
                             ->concat(collect($photos)->map(fn ($p) => ['type' => 'photo', 'slug' => $p]))

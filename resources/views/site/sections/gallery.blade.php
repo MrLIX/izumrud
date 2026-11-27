@@ -2,10 +2,15 @@
     use App\Support\Site;
     $locale = app()->getLocale();
     $limit = (int) config('izumrud.gallery.home_limit');
+    // Новогодние фото и видео — только пока включена новогодняя тема.
+    $inSeason = fn ($p) => config('izumrud.season.new_year')
+        ? ! ($p['hide_on_new_year'] ?? false)
+        : $p['category'] !== 'new_year';
     $photos = $gallery->map(fn ($i) => $i->toPublicArray($locale) + ['type' => 'image'])->values();
     if ($photos->isEmpty()) {
         // В админке пока пусто — показываем фото дачи из public/media/photos.
         $photos = collect(config('izumrud.gallery.fallback'))
+            ->filter($inSeason)
             ->filter(fn ($p) => is_file(public_path("media/photos/{$p['slug']}-800.webp")))
             ->values()
             ->map(function ($p, $i) {
@@ -24,6 +29,7 @@
             });
     }
     $videos = collect(config('izumrud.gallery.videos'))
+        ->filter($inSeason)
         ->map(fn ($v) => [
             'id' => 'v-'.$v['slug'],
             'type' => 'video',

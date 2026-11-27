@@ -98,7 +98,7 @@ return [
         'cta' => 'Ta’til uchun sanalarni tanlash',
         'hurry' => 'Bayram kunlari birinchi band qilinadi — arizani oldindan qoldiring.',
         'dates_label' => 'Yangi yil ta’tili',
-        'photo_alt' => 'Izumrud dachasi zalidagi bayram dasturxoni',
+        'photo_alt' => 'Izumrud dachasi zalidagi Yangi yil archasi',
     ],
     'air' => [
         'eyebrow' => 'Quyoshning toza havosi',
@@ -225,6 +225,7 @@ return [
         'show_less' => 'Yig‘ish',
         'categories' => [
             'all' => 'Barchasi',
+            'new_year' => 'Yangi yil',
             'territory' => 'Hovli',
             'pools' => 'Basseynlar',
             'interior' => 'Interyer',
@@ -243,6 +244,7 @@ return [
             'facade' => 'Fasad va sharsharali basseyn',
             'bedroom-5beds' => 'Besh karavotli xona',
             'bedroom-3beds' => 'Uch karavotli xona',
+            'new-year' => 'Yangi yil zali: archa va gulchambarlar',
         ],
         'photos' => [
             'board-games' => 'Zaldagi stol o‘yinlari',
@@ -272,6 +274,15 @@ return [
             'bathroom-1' => 'Sanuzel',
             'bathroom-2' => 'Dushli sanuzel',
             'bathroom-3' => 'Sanuzel',
+            'fasad-ny' => 'Yangi yilga bezatilgan Izumrud dachasi fasadi',
+            'kachelya-ny' => 'Hovlidagi arg‘imchoq va gulchambarli zinapoya',
+            'playground-2' => 'Hovlidagi bolalar maydonchasi',
+            'ny-yelka' => 'Zaldagi bezatilgan archa va Qorbobo',
+            'ny-yelka-2' => 'Zaldagi Yangi yil archasi va TV-zona',
+            'ny-ded-moroz' => 'Archa yonidagi Qorbobo',
+            'ny-domovoy' => 'Zaldagi Yangi yil gnomi va archa',
+            'ny-olen' => 'Zaldagi nurli bug‘u va gulchambarlar',
+            'ny-stol' => 'Bayramona bezatilgan dasturxon',
         ],
         'lightbox' => [
             'label' => 'Suratlarni ko‘rish',

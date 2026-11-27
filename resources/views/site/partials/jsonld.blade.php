@@ -99,19 +99,24 @@
             ])->all(),
         ];
 
-        // Видеоэкскурсия из галереи.
-        $tour = collect(config('izumrud.gallery.videos'))->firstWhere('slug', 'tour');
-        $tourFile = $tour ? public_path($tour['src']) : null;
+        // Главное видео галереи: видеоэкскурсия, а на праздники — новогоднее видео.
+        $newYear = config('izumrud.season.new_year');
+        $tour = collect(config('izumrud.gallery.videos'))
+            ->reject(fn ($v) => $v['autoplay'] ?? true)
+            ->first(fn ($v) => $newYear ? ! ($v['hide_on_new_year'] ?? false) : $v['category'] !== 'new_year');
+        $tourSrc = $tour ? ($tour['src'] ?? "media/videos/{$tour['slug']}.mp4") : null;
+        $tourFile = $tourSrc ? public_path($tourSrc) : null;
         if ($tourFile && is_file($tourFile)) {
+            $isTour = $tour['slug'] === 'tour';
             $graph[] = [
                 '@type' => 'VideoObject',
-                '@id' => $home.'#tour-video',
-                'name' => __('site.schema.video'),
-                'description' => __('site.schema.video_desc'),
-                'thumbnailUrl' => asset($tour['poster']),
-                'contentUrl' => asset($tour['src']),
+                '@id' => $home.'#'.$tour['slug'].'-video',
+                'name' => $isTour ? __('site.schema.video') : __('site.gallery.videos.'.$tour['slug']).' — '.__('site.schema.alt_suffix'),
+                'description' => $isTour ? __('site.schema.video_desc') : __('site.new_year.text'),
+                'thumbnailUrl' => asset($tour['poster'] ?? "media/videos/{$tour['slug']}-poster.webp"),
+                'contentUrl' => asset($tourSrc),
                 'uploadDate' => date('c', filemtime($tourFile)),
-                'duration' => 'PT12S',
+                'duration' => $tour['duration'] ?? 'PT12S',
                 'inLanguage' => $lang,
                 'publisher' => ['@id' => $base.'#lodging'],
             ];

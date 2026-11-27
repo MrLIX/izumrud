@@ -98,7 +98,7 @@ return [
         'cta' => 'Choose holiday dates',
         'hurry' => 'Holiday dates go first — send your request early.',
         'dates_label' => 'New Year holidays',
-        'photo_alt' => 'Festive table in the Izumrud hall',
+        'photo_alt' => 'New Year tree in the Izumrud hall',
     ],
     'air' => [
         'eyebrow' => 'The clean air of Quyosh',
@@ -225,6 +225,7 @@ return [
         'show_less' => 'Show less',
         'categories' => [
             'all' => 'All',
+            'new_year' => 'New Year',
             'territory' => 'Grounds',
             'pools' => 'Pools',
             'interior' => 'Interior',
@@ -243,6 +244,7 @@ return [
             'facade' => 'Façade and pool with a waterfall',
             'bedroom-5beds' => 'Room with five beds',
             'bedroom-3beds' => 'Room with three beds',
+            'new-year' => 'New Year hall: tree and fairy lights',
         ],
         'photos' => [
             'board-games' => 'Board games in the hall',
@@ -272,6 +274,15 @@ return [
             'bathroom-1' => 'Bathroom',
             'bathroom-2' => 'Bathroom with shower',
             'bathroom-3' => 'Bathroom',
+            'fasad-ny' => 'Izumrud façade decorated for New Year',
+            'kachelya-ny' => 'Courtyard swing and porch with a garland',
+            'playground-2' => 'Playground in the courtyard',
+            'ny-yelka' => 'Decorated tree and Santa Claus in the hall',
+            'ny-yelka-2' => 'New Year tree and TV area in the hall',
+            'ny-ded-moroz' => 'Santa Claus by the tree',
+            'ny-domovoy' => 'New Year gnome and tree in the hall',
+            'ny-olen' => 'Glowing reindeer and garlands in the hall',
+            'ny-stol' => 'Festive table setting',
         ],
         'lightbox' => [
             'label' => 'Photo viewer',
