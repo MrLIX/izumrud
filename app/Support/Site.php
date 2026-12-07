@@ -150,6 +150,20 @@ final class Site
         return $c ? "https://t.me/{$c}" : null;
     }
 
+    public static function googleMapsUrl(): ?string
+    {
+        $url = config('izumrud.contacts.google_maps_url');
+
+        return filled($url) ? $url : null;
+    }
+
+    public static function bronlaUrl(): ?string
+    {
+        $url = config('izumrud.contacts.bronla_url');
+
+        return filled($url) ? $url : null;
+    }
+
     public static function playstationName(): string
     {
         $model = config('izumrud.property.playstation_model');

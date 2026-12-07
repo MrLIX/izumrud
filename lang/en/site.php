@@ -487,4 +487,20 @@ return [
             'text' => 'We are already looking into it. Please try again later or give us a call.',
         ],
     ],
+
+    'links' => [
+        'title' => 'Izumrud — all links and contacts of the dacha in Oqtosh',
+        'description' => 'Website, booking phone, Telegram, Instagram and map locations — every Izumrud link on one page.',
+        'language' => 'Language',
+        'items' => [
+            'site' => ['title' => 'Our website', 'text' => 'Photos, videos and booking request'],
+            'phone' => ['title' => 'Call to book'],
+            'telegram_admin' => ['title' => 'Message us on Telegram', 'text' => 'Booking and questions'],
+            'instagram' => ['title' => 'Instagram'],
+            'telegram_channel' => ['title' => 'Telegram channel', 'text' => 'News, photos and free dates'],
+            'yandex' => ['title' => 'Yandex Maps', 'text' => 'Address, directions and reviews'],
+            'google' => ['title' => 'Google Maps', 'text' => 'Directions to the dacha'],
+            'bronla' => ['title' => 'Bronla.uz', 'text' => 'Online booking'],
+        ],
+    ],
 ];

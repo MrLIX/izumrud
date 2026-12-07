@@ -487,4 +487,20 @@ return [
             'text' => 'Мы уже разбираемся. Попробуйте позже или позвоните нам.',
         ],
     ],
+
+    'links' => [
+        'title' => 'Izumrud — все ссылки и контакты дачи в Акташе',
+        'description' => 'Сайт, телефон для брони, Telegram, Instagram и дача на картах — все ссылки Izumrud на одной странице.',
+        'language' => 'Язык',
+        'items' => [
+            'site' => ['title' => 'Наш сайт', 'text' => 'Фото, видео и заявка на бронь'],
+            'phone' => ['title' => 'Позвонить для брони'],
+            'telegram_admin' => ['title' => 'Написать в Telegram', 'text' => 'Бронь и вопросы'],
+            'instagram' => ['title' => 'Instagram'],
+            'telegram_channel' => ['title' => 'Telegram-канал', 'text' => 'Новости, фото и свободные даты'],
+            'yandex' => ['title' => 'Яндекс Карты', 'text' => 'Адрес, маршрут и отзывы'],
+            'google' => ['title' => 'Google Maps', 'text' => 'Маршрут до дачи'],
+            'bronla' => ['title' => 'Bronla.uz', 'text' => 'Онлайн-бронирование'],
+        ],
+    ],
 ];

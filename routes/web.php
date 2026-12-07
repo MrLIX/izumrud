@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\LinksController;
 use App\Http\Controllers\RootController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SiteController;
@@ -8,6 +9,7 @@ use App\Support\Site;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', RootController::class)->name('root');
+Route::get('/links', [LinksController::class, 'auto'])->name('links');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 
@@ -47,4 +49,5 @@ Route::prefix('{locale}')
         Route::get('/', [SiteController::class, 'home'])->name('home');
         Route::get('/privacy', [SiteController::class, 'privacy'])->name('privacy');
         Route::get('/rules', [SiteController::class, 'rules'])->name('rules');
+        Route::get('/links', [LinksController::class, 'show'])->name('links');
     });

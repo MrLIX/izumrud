@@ -41,6 +41,9 @@ return [
         'instagram_url' => env('INSTAGRAM_PROFILE_URL') ?: 'https://www.instagram.com/izumrud_oqtosh/',
         // Публичный Telegram-канал (username без @). Его посты показываются на сайте; пусто — блок без ленты.
         'telegram_channel' => env('TELEGRAM_CHANNEL') ?: 'izumrud_oqtosh_dacha',
+        // Страница ссылок /links (для профиля Instagram): карточка на Google Maps и объявление на Bronla.uz.
+        'google_maps_url' => env('PROPERTY_GOOGLE_MAPS_URL') ?: 'https://maps.app.goo.gl/Y6hXghKQo5j5MHXe6',
+        'bronla_url' => env('BRONLA_URL') ?: 'https://bronla.uz/house/izumrud-oqtosh',
     ],
 
     'property' => [

@@ -487,4 +487,20 @@ return [
             'text' => 'Muammoni hal qilyapmiz. Keyinroq urinib ko‘ring yoki bizga qo‘ng‘iroq qiling.',
         ],
     ],
+
+    'links' => [
+        'title' => 'Izumrud — Oqtoshdagi dachaning barcha havolalari va kontaktlari',
+        'description' => 'Sayt, bron uchun telefon, Telegram, Instagram va xaritadagi manzil — Izumrud dachasining barcha havolalari bir sahifada.',
+        'language' => 'Til',
+        'items' => [
+            'site' => ['title' => 'Bizning sayt', 'text' => 'Foto, video va bron uchun ariza'],
+            'phone' => ['title' => 'Bron uchun qo‘ng‘iroq'],
+            'telegram_admin' => ['title' => 'Telegramda yozish', 'text' => 'Bron va savollar'],
+            'instagram' => ['title' => 'Instagram'],
+            'telegram_channel' => ['title' => 'Telegram kanal', 'text' => 'Yangiliklar, foto va bo‘sh kunlar'],
+            'yandex' => ['title' => 'Yandex Xaritalar', 'text' => 'Manzil, yo‘nalish va sharhlar'],
+            'google' => ['title' => 'Google Maps', 'text' => 'Dachagacha yo‘nalish'],
+            'bronla' => ['title' => 'Bronla.uz', 'text' => 'Onlayn bron qilish'],
+        ],
+    ],
 ];
